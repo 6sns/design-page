@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design · ExtraCortex</title>
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 11.995 2z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9V3z"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-play-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4V8z"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+  <symbol id="i-figma" viewBox="0 0 24 24"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+</svg>
+
+<main class="ds-page">
+
+  <header>
+    <h1 class="ds-title">Design</h1>
+    <p class="ds-lead">Инструменты и обучение бюро: презентации, лендинги, фото, видео, анимация, аватарки для чатов.</p>
+
+    <nav class="ds-tabs" role="tablist" aria-label="Разделы Design">
+      <a class="ds-tab" role="tab" id="tab-presentations" href="#presentations" aria-controls="panel-presentations" aria-selected="true">
+        <svg class="ic"><use href="#i-presentation"/></svg>Презентации · Claude</a>
+      <a class="ds-tab" role="tab" id="tab-presentations-gpt" href="#presentations-gpt" aria-controls="panel-presentations-gpt" aria-selected="false">
+        <svg class="ic"><use href="#i-presentation"/></svg>Презентации · ChatGPT</a>
+      <a class="ds-tab" role="tab" id="tab-landing" href="#landing" aria-controls="panel-landing" aria-selected="false">
+        <svg class="ic"><use href="#i-layout"/></svg>Лендинги</a>
+      <a class="ds-tab" role="tab" id="tab-photo" href="#photo" aria-controls="panel-photo" aria-selected="false">
+        <svg class="ic"><use href="#i-image"/></svg>Фото</a>
+      <a class="ds-tab" role="tab" id="tab-video" href="#video" aria-controls="panel-video" aria-selected="false">
+        <svg class="ic"><use href="#i-video"/></svg>Видео</a>
+      <a class="ds-tab" role="tab" id="tab-animation" href="#animation" aria-controls="panel-animation" aria-selected="false">
+        <svg class="ic"><use href="#i-wand"/></svg>Анимация</a>
+      <a class="ds-tab" role="tab" id="tab-chats" href="#chats" aria-controls="panel-chats" aria-selected="false">
+        <svg class="ic"><use href="#i-message"/></svg>Чаты в ТГ</a>
+    </nav>
+  </header>
+
+
+
+  <!-- ВКЛАДКА 1 · ПРЕЗЕНТАЦИИ: по плагину /6sns-deck. Меню раздела → содержание → материалы -->
+  <section class="ds-panel" id="panel-presentations" role="tabpanel" aria-labelledby="tab-presentations">
+    <div class="ds-layout">
+
+      <nav class="ds-side" aria-label="Подразделы презентаций">
+        <button type="button" data-screen-btn="start" aria-current="true"><svg class="ic"><use href="#i-rocket"/></svg>Как начать</button>
+
+        <span class="ds-side-group">Сценарии</span>
+        <button type="button" data-screen-btn="new"><svg class="ic"><use href="#i-sparkles"/></svg>Новая презентация</button>
+        <button type="button" data-screen-btn="remake"><svg class="ic"><use href="#i-refresh"/></svg>Переделать готовую</button>
+        <button type="button" data-screen-btn="sample"><svg class="ic"><use href="#i-palette"/></svg>Собрать по образцу</button>
+        <button type="button" data-screen-btn="ready"><svg class="ic"><use href="#i-sliders"/></svg>Работа с готовой<span class="ds-side-count">2</span></button>
+
+        <span class="ds-side-group">Доп. разделы</span>
+        <button type="button" data-screen-btn="gslides"><svg class="ic"><use href="#i-presentation"/></svg>Google Slides</button>
+        <button type="button" data-screen-btn="figma"><svg class="ic"><use href="#i-figma"/></svg>Figma</button>
+
+        <span class="ds-side-group">Примеры</span>
+        <button type="button" data-screen-btn="example"><svg class="ic"><use href="#i-file"/></svg>Пример</button>
+        <button type="button" data-screen-btn="table"><svg class="ic"><use href="#i-layout"/></svg>Таблица примеров</button>
+
+        <span class="ds-side-group">Библиотека шаблонов</span>
+        <button type="button" data-screen-btn="tpl-pres"><svg class="ic"><use href="#i-folder"/></svg>Презентации<span class="ds-side-count">2</span></button>
+      </nav>
+
+      <aside class="ds-toc" aria-label="Содержание экрана">
+        <span class="ds-toc-head">Содержание</span>
+        <ol></ol>
+      </aside>
+
+      <div class="ds-screens">
+
+        <!-- КАК НАЧАТЬ -->
+        <div class="ds-screen" data-screen="start">
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Как начать</h2>
+            <p class="ds-hero-text">Скилл /6sns-deck сам спрашивает, что делаем, и ведёт дальше.</p>
+          </div>
+          <article class="ds-card ds-path" id="start-steps" data-toc="Старт">
+            <p class="ds-path-note">Работайте в обычном чате Claude: в приложении на компьютере или на сайте. Там скилл уже подключён к общему аккаунту, ставить ничего не нужно. В Claude Code скилл нужно один раз поставить к себе на компьютер файлом.</p>
+            <ol class="ds-path-list">
+              <li>Откройте новый чат Claude. Одна презентация — один чат</li>
+              <li>Напишите <code>/6sns-deck</code> и приложите материалы файлами: текст, PDF, прошлая презентация. Ссылки Claude часто не открывает</li>
+              <li>Claude спросит, что делаем и куда ещё собрать: Google Slides, страница по ссылке, PPTX, Figma. Потом попросит файлы и задаст до четырёх вопросов</li>
+              <li>Заберите результат: HTML и PDF всегда, плюс выбранные форматы. Презентация листается как слайды, страница по ссылке прокручивается как сайт</li>
+            </ol>
+            <p class="ds-path-note">Знаете задачу точно — напишите её сразу после <code>/6sns-deck</code>, вопросов будет меньше. Нет подходящего пути — нажмите «Something else» и опишите задачу словами.</p>
+            <figure class="ds-start-shot"><img src="q1.png" alt="Вопрос 1 из 2 «Что делаем?»: Новая презентация, Переделать готовую, Собрать по образцу, Работа с готовой" loading="lazy"><figcaption>Вопрос 1 из 2</figcaption></figure>
+            <figure class="ds-start-shot"><img src="q2.png" alt="Вопрос 2 из 2 «Куда ещё собрать?»: Google Slides, Страница по ссылке, PPTX, Figma" loading="lazy"><figcaption>Вопрос 2 из 2: можно отметить несколько</figcaption></figure>
+          </article>
+          <article class="ds-card ds-path" id="start-check" data-toc="Перед отправкой">
+            <h3 class="ds-h3">Перед тем как отправлять дальше</h3>
+            <p class="ds-text">В конце Claude пишет три списка. Пройдите по ним.</p>
+            <ul class="ds-path-list">
+              <li>Что он написал сам</li>
+              <li>Какие поля оставил пустыми: «___»</li>
+              <li>Какие факты не проверены</li>
+            </ul>
+            <p class="ds-path-note">Названия и цифры сверьте с исходником сами.</p>
+          </article>
+          <article class="ds-card ds-path" id="start-trouble" data-toc="Если что-то не так">
+            <h3 class="ds-h3">Если что-то не так</h3>
+            <dl class="ds-path-dl ds-path-dl-wide">
+              <dt>Запустили не то</dt><dd>Остановите ответ: чёрный квадрат справа в поле ввода</dd>
+              <dt>Файл не открылся</dt><dd>Claude пишет, что файл не открылся или прочитан частично. Приложите его ещё раз файлом, не ссылкой</dd>
+            </dl>
+          </article>
+        </div>
+
+        <!-- НОВАЯ ПРЕЗЕНТАЦИЯ -->
+        <div class="ds-screen" data-screen="new" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Новая презентация</h2>
+            <p class="ds-hero-text">По тексту или PDF, в шаблоне 6Sns.</p>
+          </div>
+          <article class="ds-card ds-path" id="new-deck" data-toc="По тексту или PDF">
+            <dl class="ds-path-dl">
+              <dt>Пришлите</dt><dd>Текст или PDF</dd>
+              <dt>Получите</dt><dd>HTML и PDF, плюс что выберете: Google Slides, страница по ссылке, PPTX, Figma</dd>
+            </dl>
+            <p class="ds-path-note">Нужна страница по ссылке — выберите её в вопросе «Куда ещё собрать?».</p>
+            <p class="ds-path-note">Приложите свою оформленную презентацию — скилл спросит, брать ли из неё фото. Для страницы по ссылке — оставить её вид или пересобрать в стиле 6Sns.</p>
+            <figure class="ds-start-shot"><img src="new.png" alt="Ответ скилла на «Новую презентацию»: пришлите текст или PDF" loading="lazy"></figure>
+          </article>
+        </div>
+
+        <!-- ПЕРЕДЕЛАТЬ ГОТОВУЮ -->
+        <div class="ds-screen" data-screen="remake" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Переделать готовую</h2>
+            <p class="ds-hero-text">Под другого партнёра или клиента.</p>
+          </div>
+          <article class="ds-card ds-path" id="remake-partner" data-toc="Под партнёра или клиента">
+            <dl class="ds-path-dl">
+              <dt>Пришлите</dt><dd>Готовую презентацию (HTML, PDF или PPTX) и данные нового партнёра: название, логотип, тексты</dd>
+              <dt>Получите</dt><dd>HTML и PDF, плюс выбранные форматы</dd>
+            </dl>
+            <figure class="ds-start-shot"><img src="remake.png" alt="Ответ скилла на «Переделать готовую»: пришлите готовую презентацию и материалы нового партнёра" loading="lazy"></figure>
+          </article>
+        </div>
+
+        <!-- СОБРАТЬ ПО ОБРАЗЦУ -->
+        <div class="ds-screen" data-screen="sample" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Собрать по образцу</h2>
+            <p class="ds-hero-text">Новая презентация в оформлении образца.</p>
+          </div>
+          <article class="ds-card ds-path" id="sample-style" data-toc="По образцу оформления">
+            <dl class="ds-path-dl">
+              <dt>Пришлите</dt><dd>Образец оформления (скриншоты или PDF) и текст</dd>
+              <dt>Получите</dt><dd>HTML и PDF, плюс выбранные форматы</dd>
+            </dl>
+            <figure class="ds-start-shot"><img src="sample.png" alt="Ответ скилла на «Собрать по образцу»: пришлите образец и текст" loading="lazy"></figure>
+          </article>
+        </div>
+
+        <!-- РАБОТА С ГОТОВОЙ -->
+        <div class="ds-screen" data-screen="ready" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Работа с готовой</h2>
+            <p class="ds-hero-text">Правки или перенос в другой формат.</p>
+          </div>
+          <article class="ds-card ds-path" id="ready-edits" data-toc="Внести правки">
+            <h3 class="ds-h3">Внести правки</h3>
+            <dl class="ds-path-dl">
+              <dt>Пришлите</dt><dd>Готовую презентацию и список правок</dd>
+              <dt>Получите</dt><dd>Исправленную презентацию в HTML и PDF</dd>
+            </dl>
+          </article>
+          <article class="ds-card ds-path" id="ready-transfer" data-toc="Перенести в другой формат">
+            <h3 class="ds-h3">Перенести в другой формат</h3>
+            <dl class="ds-path-dl">
+              <dt>Пришлите</dt><dd>Готовую презентацию: HTML-файл или папку архивом. Нет HTML — PDF или PPTX</dd>
+              <dt>Куда</dt><dd>Google Slides, страница по ссылке, PPTX, Figma — можно несколько</dd>
+            </dl>
+            <p class="ds-path-note">Нужны правки перед переносом — напишите их списком в том же сообщении. Для Figma приложите ссылку на файл, нужен Figma, подключённый к Claude.</p>
+            <figure class="ds-start-shot"><img src="ready.png" alt="Ответ скилла на «Работу с готовой» с переносом в Google Slides" loading="lazy"></figure>
+          </article>
+        </div>
+
+        <!-- ДОП. РАЗДЕЛЫ · GOOGLE SLIDES -->
+        <div class="ds-screen" data-screen="gslides" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Google Slides</h2>
+            <p class="ds-hero-text">Самый частый формат. Текст, таблицы и фигуры редактируются.</p>
+          </div>
+          <article class="ds-card ds-path" id="gsa-how" data-toc="Как получить">
+            <ol class="ds-path-list">
+              <li>Нажмите «Google Slides» в вопросе «Куда ещё собрать?»</li>
+              <li>Или напишите в сообщении: «в Google Slides»</li>
+              <li>Готовую HTML-презентацию — «Работа с готовой» → перенос</li>
+            </ol>
+            <dl class="ds-path-dl"><dt>Получите</dt><dd>Ссылку на Google Диск, плюс HTML и PDF</dd></dl>
+            <p class="ds-path-note">Google Диск не подключён к Claude — скилл отдаст файл PPTX. В Google Диске откройте его как Google Презентацию или через «Файл → Импорт слайдов».</p>
+            <figure class="ds-start-shot"><img src="gslides.png" alt="Вопрос «Куда ещё собрать?» с отмеченным Google Slides" loading="lazy"></figure>
+          </article>
+          <article class="ds-card ds-path" id="gsa-msg" data-toc="Что написать">
+            <p class="ds-text">Нюансы пишите сразу после <code>/6sns-deck</code> — вопросов будет меньше.</p>
+            <div class="ds-seg ds-seg-sm" role="group" aria-label="Пример сообщения"><button type="button" data-sw="gsa:scratch" aria-pressed="true">С нуля</button><button type="button" data-sw="gsa:pdf" aria-pressed="false">По PDF</button><button type="button" data-sw="gsa:sample" aria-pressed="false">По образцу</button><button type="button" data-sw="gsa:transfer" aria-pressed="false">Перенос</button></div>
+            <div class="ds-code" data-sw-panel="gsa:scratch"><pre>/6sns-deck Собери с нуля в Google Slides презентацию «AI-академия для сотрудников», 10 слайдов. Тексты напиши сам, цифры не придумывай — оставь поля.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+            <div class="ds-code" data-sw-panel="gsa:pdf" hidden><pre>/6sns-deck Новая презентация по приложенному PDF, в Google Slides. Для клиента, 10–12 слайдов. Цифры только из PDF.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+            <div class="ds-code" data-sw-panel="gsa:sample" hidden><pre>/6sns-deck По приложенному образцу собери 10 слайдов про инфлюенс-маркетинг, в Google Slides. Раскладки можно новые.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+            <div class="ds-code" data-sw-panel="gsa:transfer" hidden><pre>/6sns-deck Перенеси приложенную HTML-презентацию в Google Slides.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+            <details class="ds-mini-acc">
+              <summary>Бриф, чтобы вопросов не было совсем<svg class="ic"><use href="#i-chevron"/></svg></summary>
+              <div class="ds-code"><pre>Задача: что за презентация, кому, что должны решить после просмотра
+Материалы: файлы (не ссылки) — текст, PDF, прошлая презентация
+Названия: проекта, продуктов, разделов — окончательные
+Слайды: список или «предложи план»
+Тексты: «утверждены, не менять» или «можно черновик»
+Цифры: какие есть; чего нет — «оставь поля»
+Сдача: HTML и PDF всегда; ещё — Google Slides / страница по ссылке / PPTX / Figma, можно несколько</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+            </details>
+          </article>
+          <article class="ds-card ds-path" id="gsa-note" data-toc="Правки и ограничения">
+            <dl class="ds-path-dl ds-path-dl-wide">
+              <dt>Мелкие правки</dt><dd>Прямо в Google Slides</dd>
+              <dt>Крупные</dt><dd>У агента в том же чате</dd>
+            </dl>
+            <ul class="ds-path-list">
+              <li>Расхождения с HTML — несколько пикселей</li>
+              <li>Сложные графики и повёрнутые элементы — картинкой</li>
+              <li>Без теней, маркеры списков — обычные «•»</li>
+              <li>Файл попадает в Google Диск аккаунта, подключённого к Claude</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- ПРИМЕР -->
+        <div class="ds-screen" data-screen="example" hidden>
+          <div class="ds-screen-head"><h2 class="ds-h2">Пример</h2><p class="ds-hero-text">Презентация в шаблоне 6Sns.</p></div>
+          <div class="ds-card ds-example" id="example-ke" data-toc="Креативная экономика России">
+            <div class="ds-example-shots">
+              <img src="example-1.jpg" alt="Пример: обложка «Креативная экономика России»" loading="lazy">
+              <img src="example-2.jpg" alt="Пример: слайд с цифрами" loading="lazy">
+              <img src="example-3.jpg" alt="Пример: слайд-схема" loading="lazy">
+              <img src="example-6.jpg" alt="Пример: слайд с фото" loading="lazy">
+            </div>
+            <div class="ds-example-body">
+              <div>
+                <b class="ds-example-title">Креативная экономика России</b>
+                <span class="ds-example-meta">22 слайда · шаблон 6Sns</span>
+              </div>
+              <div class="ds-tpl-actions">
+                <a class="ds-btn ds-btn-sm" href="example-kreativnaya-ekonomika.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-external"/></svg>Открыть PDF</a>
+                <a class="ds-btn ds-btn-sm" href="example-kreativnaya-ekonomika.pdf" download><svg class="ic"><use href="#i-download"/></svg>Скачать · 6 МБ</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ПРИМЕРЫ · ТАБЛИЦА -->
+        <div class="ds-screen" data-screen="table" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Таблица примеров</h2>
+            <p class="ds-hero-text">Тестовые презентации по всем сценариям и форматам.</p>
+          </div>
+          <article class="ds-card ds-path" id="table-link" data-toc="6sns-deck — примеры по сценариям">
+            <ul class="ds-path-list">
+              <li>Что было на входе и что получилось на выходе, с файлами</li>
+              <li>Сколько слайдов и сколько времени заняло</li>
+              <li>Что получилось хорошо, а что пока нет</li>
+            </ul>
+            <div class="ds-tpl-actions">
+              <a class="ds-btn ds-btn-primary" href="https://docs.google.com/spreadsheets/d/1z6k-VjCjSmMFsxaq1OnSL5kxraOLJQykKUy1hs0Mfnw/edit?usp=sharing" target="_blank" rel="noopener"><svg class="ic"><use href="#i-external"/></svg>Открыть таблицу</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- ДОП. РАЗДЕЛЫ · FIGMA -->
+        <div class="ds-screen" data-screen="figma" hidden>
+          <div class="ds-screen-head"><h2 class="ds-h2">Figma</h2><p class="ds-hero-text">Презентации в Figma и по Figma-шаблону.</p></div>
+          <article class="ds-card ds-tool" id="figma-direct" data-toc="Через /6sns-deck">
+            <div class="ds-tool-head"><div><b>Через /6sns-deck</b><span class="ds-choice-name">/6sns-deck</span></div></div>
+            <p class="ds-text">Выберите «Figma» в вопросе «Куда ещё собрать?» — скилл соберёт HTML и перенесёт в Figma. Сразу в Figma, без HTML, — напишите об этом в сообщении со скиллом. Приложите ссылку на Figma-файл, нужен Figma, подключённый к Claude.</p>
+          </article>
+          <article class="ds-card ds-tool" id="figma-template" data-toc="По Figma-шаблону">
+            <div class="ds-tool-head">
+              <div><b>Новая презентация по Figma-шаблону</b><span class="ds-choice-name">figma-adaptive-template</span></div>
+              <a class="ds-btn ds-btn-sm" href="figma-adaptive-template.zip" download><svg class="ic"><use href="#i-download"/></svg>Скилл · 8 КБ</a>
+            </div>
+            <p class="ds-text">Для повторяющихся задач: берёт готовый Figma-шаблон и адаптирует его под новые материалы.</p>
+            <div class="ds-code"><pre>Используй прикреплённый skill: [прикрепить skill].
+На основе Figma-шаблона по ссылке [ссылка на Figma-файл] создай новую презентацию из приложенных материалов и фотографий.
+
+Материалы:
+— Текст и контекст: [вставить текст или прикрепить файл].
+— Фотографии: [прикрепить фотографии].
+— Если фотографий нет, сгенерируй их по теме и визуальному направлению: [описать вектор].
+
+Строго следуй инструкциям skill, используй структуру, стиль и готовые компоненты Figma-шаблона. Адаптируй шаблон под содержание, сохраняя визуальную логику и сторителлинг.
+Создай результат в этом же Figma-файле на отдельной странице. Не изменяй исходный шаблон и его страницы.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+          </article>
+          <article class="ds-card ds-tool" id="figma-plugins" data-toc="Плагины Figma">
+            <div class="ds-tool-head"><div><b>Плагины Figma</b></div></div>
+            <ul class="ds-links">
+              <li><a href="https://www.figma.com/community/plugin/851183094275736358/figma-to-html" target="_blank" rel="noopener">Figma to HTML</a><span>Код HTML из макета Figma</span></li>
+              <li><a href="https://www.figma.com/community/plugin/1594684341055504886/fipo-export-figma-to-powerpoint-pptx-google-slides-deck-and-import-pptx-to-figma" target="_blank" rel="noopener">Figma to PPTX</a><span>Презентация из Figma в PPTX, затем в Google Slides</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- БИБЛИОТЕКА · ШАБЛОНЫ ПРЕЗЕНТАЦИЙ -->
+        <div class="ds-screen" data-screen="tpl-pres" hidden>
+          <div class="ds-screen-head"><h2 class="ds-h2">Шаблоны презентаций</h2></div>
+          <article class="ds-card ds-tpl" id="tpl-6sns" data-toc="6Sns">
+            <div class="ds-tpl-shots">
+              <img src="6sns-1.jpg" alt="Шаблон 6Sns: обложка" loading="lazy">
+              <img src="6sns-2.jpg" alt="Шаблон 6Sns: слайд с пунктами" loading="lazy">
+              <img src="6sns-3.jpg" alt="Шаблон 6Sns: контентный слайд" loading="lazy">
+            </div>
+            <div class="ds-tpl-body">
+              <div class="ds-tpl-head"><b>6Sns</b></div>
+              <p class="ds-tpl-how">Встроен в /6sns-deck: «Новая презентация» → «Фирменный шаблон 6Sns».</p>
+              <div class="ds-tpl-actions">
+                <a class="ds-btn ds-btn-sm" href="template-6sns-html-deck.zip" download><svg class="ic"><use href="#i-download"/></svg>HTML-шаблон · 10 МБ</a>
+              </div>
+            </div>
+          </article>
+          <article class="ds-card ds-tpl" id="tpl-rodina" data-toc="Родина">
+            <div class="ds-tpl-shots">
+              <img src="rodina-1.jpg" alt="Шаблон «Родина»: обложка" loading="lazy">
+              <img src="rodina-2.jpg" alt="Шаблон «Родина»: фото с цитатой" loading="lazy">
+              <img src="rodina-3.jpg" alt="Шаблон «Родина»: слайд с фото и текстом" loading="lazy">
+            </div>
+            <div class="ds-tpl-body">
+              <div class="ds-tpl-head"><b>Родина</b></div>
+              <p class="ds-tpl-how">В /6sns-deck не встроен. Нужен этот стиль — «Собрать по образцу», приложите скрины слайдов «Родины».</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ВКЛАДКА 2 · ПРЕЗЕНТАЦИИ В CHATGPT И CODEX: тот же плагин 6Sns Deck, вызов через @6sns Deck, ответы текстом -->
+  <section class="ds-panel" id="panel-presentations-gpt" role="tabpanel" aria-labelledby="tab-presentations-gpt" hidden>
+    <div class="ds-layout">
+
+      <nav class="ds-side" aria-label="Подразделы презентаций в ChatGPT и Codex">
+        <button type="button" data-screen-btn="start" aria-current="true"><svg class="ic"><use href="#i-rocket"/></svg>Как начать</button>
+
+        <span class="ds-side-group">Сценарии</span>
+        <button type="button" data-screen-btn="new"><svg class="ic"><use href="#i-sparkles"/></svg>Новая презентация</button>
+        <button type="button" data-screen-btn="remake"><svg class="ic"><use href="#i-refresh"/></svg>Переделать готовую</button>
+        <button type="button" data-screen-btn="sample"><svg class="ic"><use href="#i-palette"/></svg>Собрать по образцу</button>
+        <button type="button" data-screen-btn="ready"><svg class="ic"><use href="#i-sliders"/></svg>Работа с готовой<span class="ds-side-count">2</span></button>
+
+        <span class="ds-side-group">Доп. разделы</span>
+        <button type="button" data-screen-btn="gslides"><svg class="ic"><use href="#i-presentation"/></svg>Google Slides</button>
+        <button type="button" data-screen-btn="figma"><svg class="ic"><use href="#i-figma"/></svg>Figma</button>
+
+        <span class="ds-side-group">Примеры</span>
+        <button type="button" data-screen-btn="example"><svg class="ic"><use href="#i-file"/></svg>Пример</button>
+        <button type="button" data-screen-btn="table"><svg class="ic"><use href="#i-layout"/></svg>Таблица примеров</button>
+
+        <span class="ds-side-group">Библиотека шаблонов</span>
+        <button type="button" data-screen-btn="tpl-pres"><svg class="ic"><use href="#i-folder"/></svg>Презентации<span class="ds-side-count">2</span></button>
+      </nav>
+
+      <aside class="ds-toc" aria-label="Содержание экрана">
+        <span class="ds-toc-head">Содержание</span>
+        <ol></ol>
+      </aside>
+
+      <div class="ds-screens">
+
+        <!-- КАК НАЧАТЬ -->
+        <div class="ds-screen" data-screen="start">
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Как начать</h2>
+            <p class="ds-hero-text">Плагин 6Sns Deck в ChatGPT и Codex сам спрашивает, что делаем, и ведёт дальше.</p>
+          </div>
+          <article class="ds-card ds-path" id="gpt-start-steps" data-toc="Старт">
+            <p class="ds-path-note">Работает одинаково в чате ChatGPT и в Codex, результат тот же. Плагин тот же, что в Claude, и шаблон 6Sns тот же.</p>
+            <ol class="ds-path-list">
+              <li>Откройте новый чат. Одна презентация — один чат</li>
+              <li>Начните вводить <code>@6sns</code> и выберите в подсказке плагин <b>6Sns Deck</b></li>
+              <li>Приложите материалы файлами: текст, PDF, прошлая презентация</li>
+              <li>Плагин пришлёт список: что делаем и в какие форматы собрать. Ответьте номером и буквами, например <code>1 а</code>. Потом он попросит файлы и задаст несколько вопросов</li>
+              <li>Заберите результат: HTML и PDF всегда, плюс выбранные форматы. Презентация листается как слайды, страница по ссылке прокручивается как сайт</li>
+            </ol>
+            <figure class="ds-start-shot ds-start-shot-sm"><img src="plugin.png" alt="Подсказка «Плагины»: 6Sns Deck — Презентации в стиле 6Sns" loading="lazy"><figcaption>Подсказка после <code>@6sns</code></figcaption></figure>
+            <figure class="ds-start-shot"><img src="menu.png" alt="Ответ плагина: «Что делаем?» — шесть вариантов и форматы а–г: Google Slides, страница по ссылке, PowerPoint / Keynote, Figma" loading="lazy"><figcaption>Первый ответ плагина: номер — что делаем, буквы — дополнительные форматы</figcaption></figure>
+          </article>
+          <article class="ds-card ds-path" id="gpt-start-answer" data-toc="Как отвечать">
+            <h3 class="ds-h3">Как отвечать на первый вопрос</h3>
+            <dl class="ds-path-dl ds-path-dl-key">
+              <dt>1</dt><dd>Новая презентация по тексту или PDF в шаблоне 6Sns</dd>
+              <dt>2</dt><dd>Переделать готовую под другого партнёра или клиента</dd>
+              <dt>3</dt><dd>Собрать по образцу оформления (скриншоты, PDF)</dd>
+              <dt>4</dt><dd>Внести правки в готовую</dd>
+              <dt>5</dt><dd>Перенести готовую в другой формат</dd>
+              <dt>6</dt><dd>Свой вариант — опишите задачу словами</dd>
+            </dl>
+            <dl class="ds-path-dl ds-path-dl-key">
+              <dt>а</dt><dd>Google Slides</dd>
+              <dt>б</dt><dd>Страница по ссылке с шапкой, меню и прокруткой</dd>
+              <dt>в</dt><dd>PowerPoint / Keynote (PPTX)</dd>
+              <dt>г</dt><dd>Figma</dd>
+            </dl>
+            <p class="ds-path-note">Буквы можно сочетать: <code>1 бв</code> — новая презентация, плюс страница по ссылке и PPTX. Без букв будут только HTML и PDF (или форматы, которые вы назвали в запросе).</p>
+            <p class="ds-path-note">Форматы лучше выбрать сразу. Если понадобились в конце — попросите в том же чате, например: «выдай эту презентацию в PPTX».</p>
+            <p class="ds-path-note">Знаете задачу точно — напишите её сразу после <code>@6sns Deck</code>, вопросов будет меньше.</p>
+          </article>
+          <article class="ds-card ds-path" id="gpt-start-check" data-toc="Перед отправкой">
+            <h3 class="ds-h3">Перед тем как отправлять дальше</h3>
+            <p class="ds-text">В конце плагин пишет три списка. Пройдите по ним.</p>
+            <ul class="ds-path-list">
+              <li>Что он написал сам</li>
+              <li>Какие поля оставил пустыми: «___»</li>
+              <li>Какие факты не проверены</li>
+            </ul>
+            <p class="ds-path-note">Названия и цифры сверьте с исходником сами.</p>
+          </article>
+          <article class="ds-card ds-path" id="gpt-start-trouble" data-toc="Если что-то не так">
+            <h3 class="ds-h3">Если что-то не так</h3>
+            <dl class="ds-path-dl ds-path-dl-wide">
+              <dt>Запустили не то</dt><dd>Остановите ответ: кнопка справа в поле ввода</dd>
+              <dt>Файл не открылся</dt><dd>Плагин пишет, что файл не открылся или прочитан частично. Приложите его ещё раз файлом, не ссылкой</dd>
+              <dt>Вёрстка отличается от Claude</dt><dd>Мелкие отличия в вёрстке возможны, стиль 6Sns сохраняется. Чем полнее запрос, тем ближе результат — см. бриф в «Google Slides → Что написать»</dd>
+            </dl>
+          </article>
+        </div>
+
+        <!-- НОВАЯ ПРЕЗЕНТАЦИЯ -->
+        <div class="ds-screen" data-screen="new" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Новая презентация</h2>
+            <p class="ds-hero-text">По тексту или PDF, в шаблоне 6Sns. В списке плагина — пункт 1.</p>
+          </div>
+          <article class="ds-card ds-path" id="gpt-new-deck" data-toc="По тексту или PDF">
+            <dl class="ds-path-dl">
+              <dt>Ответ</dt><dd><code>1</code> и буквы нужных форматов, например <code>1 а</code></dd>
+              <dt>Пришлите</dt><dd>Текст или PDF</dd>
+              <dt>Получите</dt><dd>HTML и PDF, плюс что выберете: Google Slides, страница по ссылке, PPTX, Figma</dd>
+            </dl>
+            <p class="ds-path-note">Нужна страница по ссылке — добавьте букву <code>б</code>.</p>
+            <p class="ds-path-note">Приложите свою оформленную презентацию — плагин спросит, брать ли из неё фото. Для страницы по ссылке — оставить её вид или пересобрать в стиле 6Sns.</p>
+          </article>
+        </div>
+
+        <!-- ПЕРЕДЕЛАТЬ ГОТОВУЮ -->
+        <div class="ds-screen" data-screen="remake" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Переделать готовую</h2>
+            <p class="ds-hero-text">Под другого партнёра или клиента. В списке плагина — пункт 2.</p>
+          </div>
+          <article class="ds-card ds-path" id="gpt-remake-partner" data-toc="Под партнёра или клиента">
+            <dl class="ds-path-dl">
+              <dt>Ответ</dt><dd><code>2</code> и буквы нужных форматов</dd>
+              <dt>Пришлите</dt><dd>Готовую презентацию (HTML, PDF или PPTX) и данные нового партнёра: название, логотип, тексты</dd>
+              <dt>Получите</dt><dd>HTML и PDF, плюс выбранные форматы</dd>
+            </dl>
+          </article>
+        </div>
+
+        <!-- СОБРАТЬ ПО ОБРАЗЦУ -->
+        <div class="ds-screen" data-screen="sample" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Собрать по образцу</h2>
+            <p class="ds-hero-text">Новая презентация в оформлении образца. В списке плагина — пункт 3.</p>
+          </div>
+          <article class="ds-card ds-path" id="gpt-sample-style" data-toc="По образцу оформления">
+            <dl class="ds-path-dl">
+              <dt>Ответ</dt><dd><code>3</code> и буквы нужных форматов</dd>
+              <dt>Пришлите</dt><dd>Образец оформления (скриншоты или PDF) и текст</dd>
+              <dt>Получите</dt><dd>HTML и PDF, плюс выбранные форматы</dd>
+            </dl>
+          </article>
+        </div>
+
+        <!-- РАБОТА С ГОТОВОЙ -->
+        <div class="ds-screen" data-screen="ready" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Работа с готовой</h2>
+            <p class="ds-hero-text">Правки или перенос в другой формат. В списке плагина — пункты 4 и 5.</p>
+          </div>
+          <article class="ds-card ds-path" id="gpt-ready-edits" data-toc="Внести правки">
+            <h3 class="ds-h3">Внести правки</h3>
+            <dl class="ds-path-dl">
+              <dt>Ответ</dt><dd><code>4</code></dd>
+              <dt>Пришлите</dt><dd>Готовую презентацию и список правок</dd>
+              <dt>Получите</dt><dd>Исправленную презентацию в HTML и PDF</dd>
+            </dl>
+          </article>
+          <article class="ds-card ds-path" id="gpt-ready-transfer" data-toc="Перенести в другой формат">
+            <h3 class="ds-h3">Перенести в другой формат</h3>
+            <dl class="ds-path-dl">
+              <dt>Ответ</dt><dd><code>5</code> и буквы форматов, например <code>5 а</code> — в Google Slides</dd>
+              <dt>Пришлите</dt><dd>Готовую презентацию: HTML-файл или папку архивом. Нет HTML — PDF или PPTX</dd>
+              <dt>Куда</dt><dd>Google Slides, страница по ссылке, PPTX, Figma — можно несколько</dd>
+            </dl>
+            <p class="ds-path-note">Нужны правки перед переносом — напишите их списком в том же сообщении. Для Figma приложите ссылку на файл, нужен Figma, подключённый к ChatGPT или Codex.</p>
+          </article>
+        </div>
+
+        <!-- ДОП. РАЗДЕЛЫ · GOOGLE SLIDES -->
+        <div class="ds-screen" data-screen="gslides" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Google Slides</h2>
+            <p class="ds-hero-text">Самый частый формат. Текст, таблицы и фигуры редактируются.</p>
+          </div>
+          <article class="ds-card ds-path" id="gpt-gsa-how" data-toc="Как получить">
+            <ol class="ds-path-list">
+              <li>Добавьте букву <code>а</code> к номеру в ответе на первый вопрос: <code>1 а</code>, <code>3 а</code></li>
+              <li>Или напишите в сообщении: «в Google Slides»</li>
+              <li>Готовую HTML-презентацию — пункт <code>5 а</code>, перенос</li>
+            </ol>
+            <dl class="ds-path-dl"><dt>Получите</dt><dd>Ссылку на Google Диск, плюс HTML и PDF</dd></dl>
+            <p class="ds-path-note">Google Диск должен быть подключён к ChatGPT или Codex. Не подключён — плагин отдаст файл PPTX. В Google Диске откройте его как Google Презентацию или через «Файл → Импорт слайдов».</p>
+          </article>
+          <article class="ds-card ds-path" id="gpt-gsa-msg" data-toc="Что написать">
+            <p class="ds-text">Выберите плагин через <code>@6sns</code> и вставьте текст сразу после <code>@6sns Deck</code> — вопросов будет меньше.</p>
+            <div class="ds-seg ds-seg-sm" role="group" aria-label="Пример сообщения"><button type="button" data-sw="gsag:scratch" aria-pressed="true">С нуля</button><button type="button" data-sw="gsag:pdf" aria-pressed="false">По PDF</button><button type="button" data-sw="gsag:sample" aria-pressed="false">По образцу</button><button type="button" data-sw="gsag:transfer" aria-pressed="false">Перенос</button></div>
+            <div class="ds-code" data-sw-panel="gsag:scratch"><pre>Собери с нуля в Google Slides презентацию «AI-академия для сотрудников», 10 слайдов. Тексты напиши сам, цифры не придумывай — оставь поля.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+            <div class="ds-code" data-sw-panel="gsag:pdf" hidden><pre>Новая презентация по приложенному PDF, в Google Slides. Для клиента, 10–12 слайдов. Цифры только из PDF.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+            <div class="ds-code" data-sw-panel="gsag:sample" hidden><pre>По приложенному образцу собери 10 слайдов про инфлюенс-маркетинг, в Google Slides. Раскладки можно новые.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+            <div class="ds-code" data-sw-panel="gsag:transfer" hidden><pre>Перенеси приложенную HTML-презентацию в Google Slides.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+            <details class="ds-mini-acc">
+              <summary>Бриф, чтобы вопросов не было совсем<svg class="ic"><use href="#i-chevron"/></svg></summary>
+              <div class="ds-code"><pre>Задача: что за презентация, кому, что должны решить после просмотра
+Материалы: файлы (не ссылки) — текст, PDF, прошлая презентация
+Названия: проекта, продуктов, разделов — окончательные
+Слайды: список или «предложи план»
+Тексты: «утверждены, не менять» или «можно черновик»
+Цифры: какие есть; чего нет — «оставь поля»
+Сдача: HTML и PDF всегда; ещё — Google Slides / страница по ссылке / PPTX / Figma, можно несколько</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+            </details>
+          </article>
+          <article class="ds-card ds-path" id="gpt-gsa-note" data-toc="Правки и ограничения">
+            <dl class="ds-path-dl ds-path-dl-wide">
+              <dt>Мелкие правки</dt><dd>Прямо в Google Slides</dd>
+              <dt>Крупные</dt><dd>У агента в том же чате</dd>
+            </dl>
+            <ul class="ds-path-list">
+              <li>Расхождения с HTML — несколько пикселей</li>
+              <li>Сложные графики и повёрнутые элементы — картинкой</li>
+              <li>Без теней, маркеры списков — обычные «•»</li>
+              <li>Файл попадает в Google Диск аккаунта, подключённого к ChatGPT или Codex</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- ПРИМЕР -->
+        <div class="ds-screen" data-screen="example" hidden>
+          <div class="ds-screen-head"><h2 class="ds-h2">Пример</h2><p class="ds-hero-text">Презентация в шаблоне 6Sns.</p></div>
+          <div class="ds-card ds-example" id="gpt-example-ke" data-toc="Креативная экономика России">
+            <div class="ds-example-shots">
+              <img src="example-1.jpg" alt="Пример: обложка «Креативная экономика России»" loading="lazy">
+              <img src="example-2.jpg" alt="Пример: слайд с цифрами" loading="lazy">
+              <img src="example-3.jpg" alt="Пример: слайд-схема" loading="lazy">
+              <img src="example-6.jpg" alt="Пример: слайд с фото" loading="lazy">
+            </div>
+            <div class="ds-example-body">
+              <div>
+                <b class="ds-example-title">Креативная экономика России</b>
+                <span class="ds-example-meta">22 слайда · шаблон 6Sns</span>
+              </div>
+              <div class="ds-tpl-actions">
+                <a class="ds-btn ds-btn-sm" href="example-kreativnaya-ekonomika.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-external"/></svg>Открыть PDF</a>
+                <a class="ds-btn ds-btn-sm" href="example-kreativnaya-ekonomika.pdf" download><svg class="ic"><use href="#i-download"/></svg>Скачать · 6 МБ</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ПРИМЕРЫ · ТАБЛИЦА -->
+        <div class="ds-screen" data-screen="table" hidden>
+          <div class="ds-screen-head">
+            <h2 class="ds-h2">Таблица примеров</h2>
+            <p class="ds-hero-text">Тестовые презентации по всем сценариям и форматам.</p>
+          </div>
+          <article class="ds-card ds-path" id="gpt-table-link" data-toc="6Sns Deck — примеры по сценариям">
+            <ul class="ds-path-list">
+              <li>Что было на входе и что получилось на выходе, с файлами</li>
+              <li>Сколько слайдов и сколько времени заняло</li>
+              <li>Что получилось хорошо, а что пока нет</li>
+            </ul>
+            <div class="ds-tpl-actions">
+              <a class="ds-btn ds-btn-primary" href="https://docs.google.com/spreadsheets/d/1z6k-VjCjSmMFsxaq1OnSL5kxraOLJQykKUy1hs0Mfnw/edit?usp=sharing" target="_blank" rel="noopener"><svg class="ic"><use href="#i-external"/></svg>Открыть таблицу</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- ДОП. РАЗДЕЛЫ · FIGMA -->
+        <div class="ds-screen" data-screen="figma" hidden>
+          <div class="ds-screen-head"><h2 class="ds-h2">Figma</h2><p class="ds-hero-text">Презентации в Figma и по Figma-шаблону.</p></div>
+          <article class="ds-card ds-tool" id="gpt-figma-direct" data-toc="Через 6Sns Deck">
+            <div class="ds-tool-head"><div><b>Через плагин 6Sns Deck</b><span class="ds-choice-name">@6sns Deck</span></div></div>
+            <p class="ds-text">Добавьте букву <code>г</code> к номеру в ответе на первый вопрос — плагин соберёт HTML и перенесёт в Figma. Сразу в Figma, без HTML, — напишите об этом в сообщении с плагином. Приложите ссылку на Figma-файл, нужен Figma, подключённый к ChatGPT или Codex.</p>
+          </article>
+          <article class="ds-card ds-tool" id="gpt-figma-template" data-toc="По Figma-шаблону">
+            <div class="ds-tool-head">
+              <div><b>Новая презентация по Figma-шаблону</b><span class="ds-choice-name">figma-adaptive-template</span></div>
+              <a class="ds-btn ds-btn-sm" href="figma-adaptive-template.zip" download><svg class="ic"><use href="#i-download"/></svg>Скилл · 8 КБ</a>
+            </div>
+            <p class="ds-text">Для повторяющихся задач: берёт готовый Figma-шаблон и адаптирует его под новые материалы.</p>
+            <div class="ds-code"><pre>Используй прикреплённый skill: [прикрепить skill].
+На основе Figma-шаблона по ссылке [ссылка на Figma-файл] создай новую презентацию из приложенных материалов и фотографий.
+
+Материалы:
+— Текст и контекст: [вставить текст или прикрепить файл].
+— Фотографии: [прикрепить фотографии].
+— Если фотографий нет, сгенерируй их по теме и визуальному направлению: [описать вектор].
+
+Строго следуй инструкциям skill, используй структуру, стиль и готовые компоненты Figma-шаблона. Адаптируй шаблон под содержание, сохраняя визуальную логику и сторителлинг.
+Создай результат в этом же Figma-файле на отдельной странице. Не изменяй исходный шаблон и его страницы.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+          </article>
+          <article class="ds-card ds-tool" id="gpt-figma-plugins" data-toc="Плагины Figma">
+            <div class="ds-tool-head"><div><b>Плагины Figma</b></div></div>
+            <ul class="ds-links">
+              <li><a href="https://www.figma.com/community/plugin/851183094275736358/figma-to-html" target="_blank" rel="noopener">Figma to HTML</a><span>Код HTML из макета Figma</span></li>
+              <li><a href="https://www.figma.com/community/plugin/1594684341055504886/fipo-export-figma-to-powerpoint-pptx-google-slides-deck-and-import-pptx-to-figma" target="_blank" rel="noopener">Figma to PPTX</a><span>Презентация из Figma в PPTX, затем в Google Slides</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- БИБЛИОТЕКА · ШАБЛОНЫ ПРЕЗЕНТАЦИЙ -->
+        <div class="ds-screen" data-screen="tpl-pres" hidden>
+          <div class="ds-screen-head"><h2 class="ds-h2">Шаблоны презентаций</h2></div>
+          <article class="ds-card ds-tpl" id="gpt-tpl-6sns" data-toc="6Sns">
+            <div class="ds-tpl-shots">
+              <img src="6sns-1.jpg" alt="Шаблон 6Sns: обложка" loading="lazy">
+              <img src="6sns-2.jpg" alt="Шаблон 6Sns: слайд с пунктами" loading="lazy">
+              <img src="6sns-3.jpg" alt="Шаблон 6Sns: контентный слайд" loading="lazy">
+            </div>
+            <div class="ds-tpl-body">
+              <div class="ds-tpl-head"><b>6Sns</b></div>
+              <p class="ds-tpl-how">Встроен в плагин 6Sns Deck: пункт 1 «Новая презентация».</p>
+              <div class="ds-tpl-actions">
+                <a class="ds-btn ds-btn-sm" href="template-6sns-html-deck.zip" download><svg class="ic"><use href="#i-download"/></svg>HTML-шаблон · 10 МБ</a>
+              </div>
+            </div>
+          </article>
+          <article class="ds-card ds-tpl" id="gpt-tpl-rodina" data-toc="Родина">
+            <div class="ds-tpl-shots">
+              <img src="rodina-1.jpg" alt="Шаблон «Родина»: обложка" loading="lazy">
+              <img src="rodina-2.jpg" alt="Шаблон «Родина»: фото с цитатой" loading="lazy">
+              <img src="rodina-3.jpg" alt="Шаблон «Родина»: слайд с фото и текстом" loading="lazy">
+            </div>
+            <div class="ds-tpl-body">
+              <div class="ds-tpl-head"><b>Родина</b></div>
+              <p class="ds-tpl-how">В плагин не встроен. Нужен этот стиль — пункт 3 «Собрать по образцу», приложите скрины слайдов «Родины».</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ВКЛАДКА · ЛЕНДИНГИ: по скиллу /6sns-landing. Содержание → материалы -->
+  <section class="ds-panel" id="panel-landing" role="tabpanel" aria-labelledby="tab-landing" hidden>
+    <div class="ds-layout ds-layout-2">
+      <aside class="ds-toc" aria-label="Содержание"><span class="ds-toc-head">Содержание</span><ol></ol></aside>
+      <div class="ds-mat">
+        <div class="ds-screen-head">
+          <h2 class="ds-h2">Лендинги</h2>
+          <p class="ds-hero-text">Скилл /6sns-landing собирает одностраничный сайт по вашему тексту или макету и вносит в него правки.</p>
+        </div>
+
+        <article class="ds-card ds-path" id="land-start" data-toc="Как начать">
+          <p class="ds-path-note">Работайте в обычном чате Claude: в приложении на компьютере или на сайте. Там скилл уже подключён к общему аккаунту, ставить ничего не нужно. В Claude Code скилл нужно один раз поставить к себе на компьютер файлом.</p>
+          <ol class="ds-path-list">
+            <li>Откройте новый чат Claude</li>
+            <li>Приложите материалы файлами, не ссылками: текст или бриф, макет, логотип, картинки</li>
+            <li>Напишите <code>/6sns-landing</code> и, если хотите, задачу своими словами. Можно ничего не писать: скилл сам спросит, что делать</li>
+            <li>Скилл спросит, что делаем, попросит недостающие материалы и задаст до четырёх вопросов</li>
+          </ol>
+          <dl class="ds-path-dl">
+            <dt>Получите</dt><dd>HTML-файл для показа, архив сайта для публикации и рабочий архив для будущих правок</dd>
+          </dl>
+        </article>
+
+        <article class="ds-card ds-path" id="land-new" data-toc="Новый лендинг">
+          <h3 class="ds-h3">Новый лендинг</h3>
+          <dl class="ds-path-dl">
+            <dt>Пришлите</dt><dd>Текст, бриф или презентацию</dd>
+          </dl>
+          <p class="ds-path-note">Нужна страница в стиле вашей презентации или сайта — приложите её или скриншоты как образец. Скилл возьмёт цвета, шрифт — только файлом.</p>
+        </article>
+
+        <article class="ds-card ds-path" id="land-mockup" data-toc="По готовому макету">
+          <h3 class="ds-h3">По готовому макету</h3>
+          <dl class="ds-path-dl">
+            <dt>Пришлите</dt><dd>Макет из Figma, PDF или скриншоты</dd>
+          </dl>
+        </article>
+
+        <article class="ds-card ds-path" id="land-edits" data-toc="Правки">
+          <h3 class="ds-h3">Правки в готовой странице</h3>
+          <dl class="ds-path-dl">
+            <dt>Пришлите</dt><dd>Рабочий архив страницы и список правок</dd>
+            <dt>Можно</dt><dd>Текст, картинка, ссылка, порядок блоков, скрыть блок</dd>
+          </dl>
+          <p class="ds-path-note">Остальное на странице не меняется, правку можно откатить.</p>
+        </article>
+
+        <article class="ds-card ds-path" id="land-remake" data-toc="Под другой продукт">
+          <h3 class="ds-h3">Под другой продукт или клиента</h3>
+          <dl class="ds-path-dl">
+            <dt>Пришлите</dt><dd>Готовый лендинг и что на что меняем</dd>
+          </dl>
+        </article>
+
+        <article class="ds-card ds-path" id="land-rules" data-toc="Что важно знать">
+          <h3 class="ds-h3">Что важно знать</h3>
+          <ul class="ds-path-list">
+            <li>Скилл ничего не придумывает: цифры, цены, отзывы, имена клиентов — только из ваших материалов. Чего нет, остаётся пометкой «ЗАПОЛНИТЬ», при сдаче он перечислит такие места</li>
+            <li>Картинки — только те, что вы приложили. Без картинок страница собирается из текстовых блоков</li>
+            <li>Шрифт по умолчанию — Inter. Фирменный шрифт приложите файлом</li>
+          </ul>
+        </article>
+
+        <article class="ds-card ds-path" id="land-limits" data-toc="Чего он не делает">
+          <h3 class="ds-h3">Чего он не делает</h3>
+          <ul class="ds-path-list">
+            <li>Не публикует страницу, не подключает форму заявок и счётчики</li>
+            <li>Не собирает страницы на Tilda, Bitrix и WordPress. Для них может подготовить структуру, тексты и страницу-образец</li>
+            <li>Не делает многостраничные сайты и презентации. Для презентаций — <code>/6sns-deck</code></li>
+          </ul>
+        </article>
+
+        <div class="ds-course" data-course="land" id="land-lesson" data-toc="Видеоурок"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА 2 · ФОТО -->
+  <section class="ds-panel" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo" hidden>
+    <div class="ds-layout ds-layout-2">
+      <aside class="ds-toc" aria-label="Уроки"><span class="ds-toc-head">Уроки</span><ol></ol></aside>
+      <div class="ds-mat"><div class="ds-course" data-course="photo" data-course-toc></div></div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА 3 · ВИДЕО -->
+  <section class="ds-panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+    <div class="ds-layout ds-layout-2">
+      <aside class="ds-toc" aria-label="Уроки"><span class="ds-toc-head">Уроки</span><ol></ol></aside>
+      <div class="ds-mat"><div class="ds-course" data-course="video" data-course-toc></div></div>
+    </div>
+  </section>
+
+
+  <!-- ВКЛАДКА · АНИМАЦИЯ -->
+  <section class="ds-panel" id="panel-animation" role="tabpanel" aria-labelledby="tab-animation" hidden>
+    <div class="ds-screen-head">
+      <h2 class="ds-h2">Копирование анимаций</h2>
+      <p class="ds-hero-text">Скилл extract-reference-code переносит анимацию с сайта-референса на вашу HTML-страницу или HTML-презентацию.</p>
+    </div>
+    <div class="ds-tools">
+      <article class="ds-card ds-tool">
+        <div class="ds-tool-head">
+          <div><b>Анимация с сайта</b><span class="ds-choice-name">extract-reference-code</span></div>
+          <a class="ds-btn ds-btn-sm" href="extract-reference-code.zip" download><svg class="ic"><use href="#i-download"/></svg>Скилл · 4 КБ</a>
+        </div>
+        <div class="ds-code"><pre>На сайте [ссылка на сайт] есть нужная анимация на экране [название экрана или раздела]. Прикрепляю скриншот экрана с этой анимацией: [скриншот].
+Перенеси эту анимацию на мою HTML-страницу и в точности воспроизведи её в указанном месте: [описание места]. HTML-файл: [прикрепить файл]. Строго следуй этому skill: [прикрепить папку skill].
+Сохрани текущую структуру и стили моей страницы, добавь только анимацию в указанное место.</pre><button class="ds-btn ds-btn-sm" type="button" data-copy><svg class="ic"><use href="#i-copy"/></svg><span>Копировать</span></button></div>
+      </article>
+    </div>
+  </section>
+
+
+  <!-- ВКЛАДКА 4 · ЧАТЫ В ТГ -->
+  <section class="ds-panel" id="panel-chats" role="tabpanel" aria-labelledby="tab-chats" hidden>
+    <div class="ds-card ds-hero">
+      <div class="ds-hero-icon"><svg class="ic"><use href="#i-message"/></svg></div>
+      <div class="ds-hero-body">
+        <h2 class="ds-h2">Аватарки для чатов</h2>
+        <p class="ds-hero-text">Генератор брендированных аватарок для Telegram-групп. Работает в браузере, без нейросетей.</p>
+      </div>
+      <div class="ds-hero-actions">
+        <a class="ds-btn ds-btn-primary" href="https://6sns.github.io/site-avatar-engine/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-external"/></svg>Открыть генератор</a>
+        <a class="ds-btn" href="avatar-generator.zip" download><svg class="ic"><use href="#i-download"/></svg>Скачать для работы офлайн</a>
+      </div>
+    </div>
+
+    <ol class="ds-quick ds-quick-4">
+      <li class="ds-quick-step"><span class="ds-quick-n">1</span><div><b>Выберите шаблон</b><span>Inner, 6Sns, Resource и другие</span></div></li>
+      <li class="ds-quick-step"><span class="ds-quick-n">2</span><div><b>Загрузите логотип</b><span>Перетащите и подгоните размер</span></div></li>
+      <li class="ds-quick-step"><span class="ds-quick-n">3</span><div><b>Настройте цвет и текст</b><span>Карточка, надпись, размер шрифта</span></div></li>
+      <li class="ds-quick-step"><span class="ds-quick-n">4</span><div><b>Скачайте</b><span>PNG или JPG</span></div></li>
+    </ol>
+
+    <div class="ds-card ds-shot">
+      <img src="avatar-generator.jpg" alt="Генератор аватарок: список шаблонов, настройки и карточки" loading="lazy">
+    </div>
+
+    <div class="ds-card ds-block ds-chat-opts">
+      <h3 class="ds-h3">Что умеет</h3>
+      <ul class="ds-tips ds-tips-cols">
+        <li>Шаблоны: Inner, Inner + текст, 6Sns, Resource, Лого/картинка, лого по центру</li>
+        <li>Свой логотип или картинка, перемещение и масштаб</li>
+        <li>Цвет карточки и текста, текст INNER и нижняя подпись</li>
+        <li>Сетка и направляющие для выравнивания</li>
+        <li>Дублирование шаблонов</li>
+        <li>Экспорт в PNG и JPG</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script src="design-data.js"></script>
+<script src="design.js"></script>
+</body>
+</html>
